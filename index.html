@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#176b45"><meta name="description" content="Sổ thu chi cá nhân – quản lý tài chính riêng tư, hoạt động ngoại tuyến.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sổ Thu Chi">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <title>SỔ THU CHI</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="#home" aria-label="Trang chủ"><span class="brand-mark">₫</span><span>SỔ THU CHI<small>Quản lý tài chính của bạn</small></span></a><button id="themeBtn" class="icon-btn" aria-label="Đổi giao diện">☾</button></header>
+  <main id="app" aria-live="polite"></main>
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button data-page="home"><span>⌂</span><small>Trang chủ</small></button><button data-page="transactions"><span>↕</span><small>Giao dịch</small></button><button class="nav-add" data-page="add"><span>＋</span><small>Thêm</small></button><button data-page="reports"><span>▥</span><small>Báo cáo</small></button><button data-page="settings"><span>⚙</span><small>Cài đặt</small></button>
+  </nav>
+</div>
+<dialog id="txDialog"><form id="txForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">GIAO DỊCH</p><h2 id="formTitle">Thêm khoản mới</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div><input type="hidden" name="id"><div class="segmented"><button type="button" data-type="expense" class="active">Chi tiêu</button><button type="button" data-type="income">Thu nhập</button><button type="button" data-type="transfer">Chuyển ví</button></div><input type="hidden" name="type" value="expense"><label>Số tiền (VNĐ)<input name="amount" inputmode="numeric" placeholder="0" required></label><div class="form-grid"><label>Ngày và giờ<input name="date" type="datetime-local" required></label><label>Ví tiền<select name="wallet" required></select></label></div><label id="toWalletWrap" class="hidden">Chuyển đến ví<select name="toWallet"></select></label><div class="form-grid" id="categoryWrap"><label>Danh mục<select name="category"></select></label><label>Ghi chú<input name="note" maxlength="120" placeholder="Ví dụ: Ăn trưa"></label></div><div class="dialog-actions"><button type="button" class="btn secondary hidden" id="deleteTx">Xóa giao dịch</button><button class="btn primary" type="submit">Lưu giao dịch</button></div></form></dialog>
+<dialog id="simpleDialog"><form id="simpleForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow" id="simpleEyebrow">CÀI ĐẶT</p><h2 id="simpleTitle"></h2></div><button type="button" class="icon-btn" id="closeSimple">×</button></div><div id="simpleBody"></div><div class="dialog-actions"><button type="button" class="btn secondary" id="cancelSimple">Đóng</button><button class="btn primary" type="submit">Lưu</button></div></form></dialog>
+<input id="restoreFile" type="file" accept="application/json,.json" hidden>
+<script src="app.js" defer></script>
+</body></html>
